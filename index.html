@@ -2,553 +2,552 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101d2b">
 <title>COMMAND 2027</title>
-
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  background: #0b1520;
-  color: white;
-  font-family: Arial, sans-serif;
-}
-
-header {
-  background: #172a3b;
-  padding: 25px 18px;
-  text-align: center;
-  border-bottom: 3px solid #a4b88a;
-}
-
-h1 {
-  margin: 0;
-  font-size: 30px;
-  letter-spacing: 2px;
-}
-
-h2 {
-  color: #c4d4aa;
-}
-
-.subtitle {
-  color: #b8c7d1;
-  margin-top: 10px;
-}
-
-nav {
-  display: flex;
-  overflow-x: auto;
-  gap: 8px;
-  padding: 12px;
-  background: #101e2b;
-}
-
-button {
-  background: #a4b88a;
-  color: #102030;
-  border: none;
-  border-radius: 8px;
-  padding: 12px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-nav button {
-  white-space: nowrap;
-}
-
-main {
-  padding: 15px;
-  max-width: 800px;
-  margin: auto;
-}
-
-.card {
-  background: #1b3042;
-  padding: 18px;
-  margin-bottom: 15px;
-  border-radius: 12px;
-  border: 1px solid #38536a;
-}
-
-input, textarea {
-  width: 100%;
-  padding: 12px;
-  margin: 8px 0;
-  border-radius: 7px;
-  border: 1px solid #607587;
-  background: #0e1c29;
-  color: white;
-  font-size: 16px;
-}
-
-textarea {
-  min-height: 100px;
-}
-
-.progress {
-  background: #405060;
-  border-radius: 10px;
-  overflow: hidden;
-  height: 15px;
-  margin: 12px 0;
-}
-
-.bar {
-  height: 100%;
-  background: #a4b88a;
-  width: 0%;
-}
-
-section {
-  display: none;
-}
-
-section.active {
-  display: block;
-}
-
-label {
-  display: block;
-  margin: 12px 0;
-}
-
-input[type="checkbox"] {
-  width: auto;
-  margin-right: 10px;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #a4b88a;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#0a131e;color:#edf3f4;font-family:Arial,sans-serif;line-height:1.5}
+header{padding:25px 16px;background:#142638;border-bottom:3px solid #a9bc8d;text-align:center}
+h1{margin:0;font-size:30px;letter-spacing:2px}
+h2{color:#c4d59d;font-size:23px}
+h3{margin-top:0}
+small,.muted{color:#b6c5ce}
+nav{display:flex;overflow-x:auto;gap:8px;padding:12px;background:#101e2c;position:sticky;top:0;z-index:2}
+button{border:0;border-radius:8px;padding:12px;background:#a9bc8d;color:#101d2b;font-weight:bold;cursor:pointer}
+nav button{white-space:nowrap;background:#294154;color:white}
+nav button.active{background:#a9bc8d;color:#101d2b}
+main{max-width:900px;margin:auto;padding:15px 15px 70px}
+section{display:none}
+section.active{display:block}
+.card{background:#192d3e;border:1px solid #355165;border-radius:13px;padding:17px;margin-bottom:15px}
+input,textarea,select{width:100%;padding:12px;margin:7px 0 12px;background:#0c1a27;color:white;border:1px solid #577080;border-radius:8px;font-size:16px}
+textarea{min-height:100px}
+input[type=checkbox]{width:20px;height:20px;margin:0 10px 0 0}
+label{display:block;margin:8px 0}
+.row{display:flex;gap:10px;align-items:center;margin:12px 0}
+.progress{background:#405261;height:13px;border-radius:12px;overflow:hidden}
+.bar{background:#a9bc8d;height:100%;width:0}
+.metric{font-size:30px;font-weight:bold;color:#dce9c4}
+.item{padding:12px 0;border-bottom:1px solid #395164;white-space:pre-wrap;overflow-wrap:anywhere}
+.notice{background:#33352e;border-left:4px solid #d7c08b;padding:12px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid .card{margin:0}
+footer{text-align:center;color:#a9bc8d;padding:20px}
+@media(max-width:380px){h1{font-size:25px}.metric{font-size:24px}}
 </style>
 </head>
-
 <body>
 
 <header>
-  <h1>COMMAND 2027</h1>
-  <div class="subtitle">
-    LEAD YOURSELF FIRST
-  </div>
-  <p>Raymond's Leadership Command Center</p>
+<h1>COMMAND 2027</h1>
+<div style="color:#c4d59d">LEAD YOURSELF FIRST</div>
+<p>RAYMOND'S LEADERSHIP COMMAND CENTER</p>
 </header>
 
-<nav>
-  <button onclick="show('home')">Mission</button>
-  <button onclick="show('fitness')">Operation 200</button>
-  <button onclick="show('goals')">Goals</button>
-  <button onclick="show('journal')">Journal</button>
-</nav>
+<nav id="navigation"></nav>
 
 <main>
 
-<section id="home" class="active">
-
-<h2>🎖️ Daily Mission Briefing</h2>
-
+<section id="mission" class="active">
+<h2>🎖️ Mission Control</h2>
 <div class="card">
-  <h3>Today's Three Priorities</h3>
+<h3>Operation 200</h3>
+<div class="metric" id="homeWeight">245.6 lbs</div>
+<p>Starting weight: 245.6 lbs | Target: 200 lbs</p>
+<div class="progress"><div class="bar" id="weightBar"></div></div>
+</div>
 
-  <input id="priority1" placeholder="Priority 1">
-  <input id="priority2" placeholder="Priority 2">
-  <input id="priority3" placeholder="Priority 3">
+<div class="grid">
+<div class="card">
+<small>Credit Card Debt</small>
+<div class="metric" id="homeDebt">$10,000</div>
+</div>
+<div class="card">
+<small>Running Endurance</small>
+<div class="metric" id="homeRun">&lt;2 min</div>
+</div>
+</div>
 
-  <button onclick="savePriorities()">
-    Save Priorities
-  </button>
+<div class="card" style="margin-top:15px">
+<h3>Today's Three Priorities</h3>
+<input id="p1" placeholder="Priority 1">
+<input id="p2" placeholder="Priority 2">
+<input id="p3" placeholder="Priority 3">
+<button onclick="savePriorities()">Save Priorities</button>
 </div>
 
 <div class="card">
-  <h3>Daily Accountability</h3>
-
-  <label>
-    <input type="checkbox" class="habit">
-    Training or recovery
-  </label>
-
-  <label>
-    <input type="checkbox" class="habit">
-    Nutrition tracking
-  </label>
-
-  <label>
-    <input type="checkbox" class="habit">
-    Leadership development
-  </label>
-
-  <label>
-    <input type="checkbox" class="habit">
-    Marriage connection
-  </label>
-
-  <label>
-    <input type="checkbox" class="habit">
-    Financial discipline
-  </label>
-
-  <button onclick="saveHabits()">
-    Save Habits
-  </button>
+<h3>Daily Accountability</h3>
+<label class="row"><input type="checkbox" id="extended">16-hour shift / recovery mode</label>
+<div id="habitList"></div>
 </div>
 
 <div class="card">
-  <h3>Leadership Challenge</h3>
-  <p>
-    What is one decision you've been avoiding?
-  </p>
-  <p>
-    Prepare. Decide. Execute.
-  </p>
+<h3>Evening After-Action Review</h3>
+<label>What did I accomplish?</label>
+<textarea id="dailyWin"></textarea>
+<label>What did I avoid? What action comes next?</label>
+<textarea id="dailyNext"></textarea>
+<button onclick="saveDaily()">Save Review</button>
 </div>
-
 </section>
 
 <section id="fitness">
-
-<h2>💪 OPERATION 200</h2>
+<h2>💪 Operation 200</h2>
+<p>Preserve muscle. Improve definition. Build endurance.</p>
 
 <div class="card">
-  <h3>Body Transformation</h3>
-
-  <p>Starting Weight: 245.6 lbs</p>
-  <p>Goal Weight: 200 lbs</p>
-
-  <label>Current Weight</label>
-  <input type="number" id="weight"
-    step="0.1" min="80" max="700">
-
-  <button onclick="saveWeight()">
-    Update Weight
-  </button>
-
-  <div class="progress">
-    <div class="bar" id="weightBar"></div>
-  </div>
-
-  <p id="weightStatus"></p>
+<h3>Daily Fitness Log</h3>
+<label>Weight (lbs)</label>
+<input id="weight" type="number" min="80" max="700" step=".1">
+<label>Continuous Running (minutes)</label>
+<input id="run" type="number" min="0" max="300" step=".1">
+<label>Calories</label>
+<input id="calories" type="number" min="0" max="10000">
+<label>Protein (g)</label>
+<input id="protein" type="number" min="0" max="1000">
+<label>Carbs (g)</label>
+<input id="carbs" type="number" min="0" max="1500">
+<label>Fat (g)</label>
+<input id="fat" type="number" min="0" max="500">
+<label>Workout and Strength Notes</label>
+<textarea id="workout" placeholder="Muscle groups, exercises, sets, reps, weights"></textarea>
+<button onclick="saveFitness()">Save Fitness Log</button>
 </div>
 
 <div class="card">
-  <h3>Nutrition Tracking</h3>
-
-  <input type="number" id="calories"
-    placeholder="Calories">
-
-  <input type="number" id="protein"
-    placeholder="Protein (grams)">
-
-  <input type="number" id="carbs"
-    placeholder="Carbs (grams)">
-
-  <input type="number" id="fats"
-    placeholder="Fats (grams)">
-
-  <button onclick="saveNutrition()">
-    Save Nutrition
-  </button>
+<h3>Recent Fitness Logs</h3>
+<div id="fitnessHistory"></div>
 </div>
-
-<div class="card">
-  <h3>Running Endurance</h3>
-
-  <p>Starting Baseline: Under 2 minutes</p>
-  <p>Long-Term Goal: Run 3 miles continuously</p>
-
-  <input type="number" id="running"
-    placeholder="Continuous running minutes"
-    min="0" step="0.1">
-
-  <button onclick="saveRunning()">
-    Save Running Progress
-  </button>
-</div>
-
 </section>
 
-<section id="goals">
-
-<h2>🎯 2027 Leadership Goals</h2>
-
+<section id="roadmap">
+<h2>🎯 2027 Mission Roadmap</h2>
 <div class="card">
-  <h3>Physical Transformation</h3>
-  <p>Reach 200 lbs while preserving muscle.</p>
+<label>Select Life Area</label>
+<select id="goalArea" onchange="renderRoadmap()"></select>
+<h3 id="goalTitle"></h3>
+<p id="annualGoal"></p>
+<label>Quarter 1</label><textarea id="q1"></textarea>
+<label>Quarter 2</label><textarea id="q2"></textarea>
+<label>Quarter 3</label><textarea id="q3"></textarea>
+<label>Quarter 4</label><textarea id="q4"></textarea>
+<label>Monthly Focus</label><textarea id="monthly"></textarea>
+<button onclick="saveRoadmap()">Save Roadmap</button>
 </div>
-
 <div class="card">
-  <h3>Captain Readiness</h3>
-  <p>
-    Develop confidence, executive presence,
-    decision-making, and leadership knowledge.
-  </p>
+<h3>Weekly Actions</h3>
+<div id="taskList"></div>
+<input id="newTask" placeholder="Add a weekly action">
+<button onclick="addTask()">Add Action</button>
 </div>
+</section>
 
+<section id="finance">
+<h2>💰 Financial Command</h2>
 <div class="card">
-  <h3>Financial Leadership</h3>
-
-  <p>Starting Debt: $10,000</p>
-  <p>Target Debt: $5,000 or less</p>
-
-  <input type="number" id="debt"
-    placeholder="Current credit card balance"
-    min="0">
-
-  <button onclick="saveDebt()">
-    Update Debt
-  </button>
-
-  <p id="debtStatus"></p>
+<h3>Credit Card Debt Reduction</h3>
+<p>Starting debt: $10,000</p>
+<p>2027 target: $5,000 or less</p>
+<label>Current Balance ($)</label>
+<input id="debtInput" type="number" min="0" max="1000000">
+<button onclick="saveDebt()">Update Balance</button>
+<div class="progress" style="margin-top:15px">
+<div class="bar" id="debtBar"></div>
 </div>
-
-<div class="card">
-  <h3>Marriage</h3>
-  <p>
-    Strengthen communication, romance,
-    and meaningful connection.
-  </p>
+<p id="debtProgress"></p>
+<p class="muted">Your $200–$300 monthly payment capacity may require additional payments or budget adjustments to achieve the $5,000 reduction, especially with interest.</p>
 </div>
-
-<div class="card">
-  <h3>Business</h3>
-  <p>
-    Explore concert booking and travel
-    business opportunities.
-  </p>
-</div>
-
-<div class="card">
-  <h3>Personal Growth</h3>
-  <p>
-    Build confidence through leadership
-    and financial education.
-  </p>
-</div>
-
-<div class="card">
-  <h3>International Travel</h3>
-  <p>
-    Germany, Italy, Switzerland,
-    Brazil, or Argentina.
-  </p>
-</div>
-
 </section>
 
 <section id="journal">
-
-<h2>📓 Leadership Journal</h2>
-
+<h2>📓 Personal Leadership Journal</h2>
 <div class="card">
-  <h3>Evening After-Action Review</h3>
-
-  <textarea id="journalEntry"
-    placeholder="What did I accomplish? What did I learn? What will I improve?"></textarea>
-
-  <button onclick="saveJournal()">
-    Save Reflection
-  </button>
+<label>Reflection Category</label>
+<select id="journalCategory">
+<option>Leadership</option>
+<option>Marriage</option>
+<option>Personal Growth</option>
+<option>Business</option>
+<option>Travel</option>
+<option>General</option>
+</select>
+<textarea id="journalText" placeholder="What did I learn? How did I lead myself today?"></textarea>
+<button onclick="saveJournal()">Save Entry</button>
 </div>
-
 <div class="card">
-  <h3>Saved Reflections</h3>
-  <div id="journalHistory"></div>
+<h3>Previous Reflections</h3>
+<div id="journalHistory"></div>
 </div>
+</section>
 
+<section id="reviews">
+<h2>📊 Accountability Reviews</h2>
+<div class="card">
+<label>Review Type</label>
+<select id="reviewType">
+<option>Weekly</option>
+<option>Monthly</option>
+</select>
+<label>What moved forward?</label>
+<textarea id="reviewWins"></textarea>
+<label>Where did I fall short?</label>
+<textarea id="reviewGaps"></textarea>
+<label>What changes next?</label>
+<textarea id="reviewNext"></textarea>
+<button onclick="saveReview()">Save Review</button>
+</div>
+<div class="card">
+<h3>Previous Reviews</h3>
+<div id="reviewHistory"></div>
+</div>
+</section>
+
+<section id="vision">
+<h2>🛡️ 2027 Vision Board</h2>
+<div class="card"><h3>💪 OPERATION 200</h3><p>200 lbs. Muscular definition. Strength and operational endurance.</p></div>
+<div class="card"><h3>🎖️ CAPTAIN READY</h3><p>Confident judgment, executive presence and continuous learning.</p></div>
+<div class="card"><h3>💰 FINANCIAL LEADERSHIP</h3><p>Reduce $10,000 in credit card debt by at least 50%.</p></div>
+<div class="card"><h3>❤️ MARRIAGE</h3><p>Communicate directly, address disagreements respectfully and sustain romance.</p></div>
+<div class="card"><h3>💼 BUSINESS</h3><p>Explore live entertainment booking and travel business opportunities.</p></div>
+<div class="card"><h3>🌍 INTERNATIONAL TRAVEL</h3><p>Germany · Italy · Switzerland · Brazil · Argentina</p></div>
+<div class="card"><h3>🧠 PERSONAL GROWTH</h3><p>Confidence through preparation, decisive action and knowledge.</p></div>
+<p class="muted">Personalized images can be added in a future update. This version uses goal cards.</p>
+</section>
+
+<section id="settings">
+<h2>⚙️ Settings and Backup</h2>
+<div class="card">
+<h3>Daily Reminders</h3>
+<p>Morning Mission Briefing: <b>5:00 AM</b></p>
+<p>Evening After-Action Review: <b>7:30 PM</b></p>
+<p class="muted">These are your selected times. Phone notifications are not automatically scheduled by this page.</p>
+</div>
+<div class="card">
+<h3>Protect Your Progress</h3>
+<div class="notice">Data is stored locally in this browser. Clearing website data or switching devices can erase it. Export backups regularly.</div>
+<button onclick="exportBackup()">Export Backup</button>
+<label>Import This Version's Backup</label>
+<input type="file" id="backupFile" accept=".json,application/json" onchange="importBackup(event)">
+<p class="muted">Do not upload backup files to your public GitHub repository. The original prototype's backup uses a different format.</p>
+</div>
 </section>
 
 </main>
 
-<footer>
-  COMMAND 2027<br>
-  LEAD YOURSELF FIRST
-</footer>
+<footer>COMMAND 2027 · LEAD YOURSELF FIRST</footer>
 
 <script>
-const KEY = "command2027-simple-v1";
+const KEY="command2027-full-v2";
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toLocaleDateString("en-CA");
+const escapeHTML=s=>String(s??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",
+'"':"&quot;","'":"&#39;"
+}[c]));
+const defaults=()=>({
+version:2,days:{},fitness:[],debt:10000,
+roadmaps:{},tasks:{},journal:[],reviews:[]
+});
+let data=defaults();
+try{
+const saved=JSON.parse(localStorage.getItem(KEY));
+if(saved&&saved.version===2)data={...defaults(),...saved};
+}catch(e){}
 
-let data = {};
-
-try {
-  data = JSON.parse(localStorage.getItem(KEY)) || {};
-} catch(e) {
-  data = {};
+function save(){
+try{
+localStorage.setItem(KEY,JSON.stringify(data));
+}catch(e){
+alert("Storage unavailable. Export a backup.");
+}
 }
 
-function save() {
-  try {
-    localStorage.setItem(KEY, JSON.stringify(data));
-  } catch(e) {
-    alert("Storage unavailable. Your changes may not persist.");
-  }
+const goals=[
+["Physical Readiness",
+"Reach approximately 200 lbs while preserving muscle and improving endurance.",
+["Establish fitness and nutrition tracking",
+"Progress running tolerance",
+"Review physique and strength trends",
+"Consolidate sustainable performance"],
+"Review weight, strength and running progress.",
+["Lift consistently","Track nutrition","Complete run/walk conditioning"]],
+["Captain Readiness",
+"Become a confident, visible, Captain-ready leader.",
+["Identify leadership gaps","Practice executive communication",
+"Lead a meaningful initiative","Assess promotion readiness"],
+"Document leadership accomplishments.",
+["Study leadership","Practice confident communication"]],
+["Financial Leadership",
+"Reduce credit card debt from $10,000 to $5,000 or less.",
+["Verify balances and budget","Identify extra-payment opportunities",
+"Review repayment progress","Work toward final debt target"],
+"Review balances, interest and spending.",
+["Check spending","Study financial education"]],
+["Marriage",
+"Strengthen communication, romance and connection with my wife.",
+["Establish regular conversations","Practice addressing disagreements",
+"Plan meaningful experiences","Reflect on relationship growth"],
+"Plan intentional time together.",
+["Have a meaningful conversation","Plan a thoughtful gesture"]],
+["Business",
+"Explore live entertainment booking and travel business opportunities.",
+["Inventory experience","Research opportunities",
+"Test a low-risk idea","Decide next steps"],
+"Research one business opportunity.",
+["Take one business development action"]],
+["Personal Growth",
+"Develop confidence and knowledge in leadership and finances.",
+["Establish learning habits","Apply new knowledge",
+"Practice decisive action","Assess personal growth"],
+"Complete one learning topic.",
+["Study leadership or finance","Take one postponed action"]],
+["International Travel",
+"Take one responsibly budgeted international trip.",
+["Compare destinations","Select a realistic trip",
+"Plan logistics and savings","Travel or adjust responsibly"],
+"Review travel savings and plans.",
+["Take one travel planning action"]]
+];
+
+const tabs=[
+["mission","Mission"],
+["fitness","Operation 200"],
+["roadmap","Roadmap"],
+["finance","Finances"],
+["journal","Journal"],
+["reviews","Reviews"],
+["vision","Vision"],
+["settings","Settings"]
+];
+
+$("navigation").innerHTML=tabs.map(([id,name],i)=>
+`<button class="${i===0?'active':''}" onclick="show('${id}',this)">${name}</button>`
+).join("");
+
+function show(id,button){
+document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+$(id).classList.add("active");
+document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+if(button)button.classList.add("active");
+if(id==="fitness")renderFitness();
+if(id==="roadmap")renderRoadmap();
+if(id==="journal")renderJournal();
+if(id==="reviews")renderReviews();
+if(id==="finance")renderFinance();
+window.scrollTo(0,0);
 }
 
-function show(id) {
-  document.querySelectorAll("section").forEach(s => {
-    s.classList.remove("active");
-  });
-
-  document.getElementById(id).classList.add("active");
+function day(){
+return data.days[today()]||(data.days[today()]={
+priorities:["","",""],habits:{},extended:false,win:"",next:""
+});
 }
 
-function savePriorities() {
-  data.priorities = [
-    priority1.value,
-    priority2.value,
-    priority3.value
-  ];
-  save();
-  alert("Priorities saved!");
+function renderMission(){
+let d=day();
+["p1","p2","p3"].forEach((id,i)=>$(id).value=d.priorities[i]||"");
+$("extended").checked=d.extended;
+$("dailyWin").value=d.win;
+$("dailyNext").value=d.next;
+let habits=d.extended?
+["Review priority","Hydration and recovery","Brief reflection"]:
+["Training or recovery","Track nutrition","Leadership development",
+"Marriage connection","Financial awareness"];
+$("habitList").innerHTML=habits.map((h,i)=>
+`<label class="row"><input type="checkbox" id="habit${i}" ${d.habits[h]?"checked":""}>${h}</label>`
+).join("");
+habits.forEach((h,i)=>{
+$("habit"+i).onchange=e=>{
+d.habits[h]=e.target.checked;save();
+};
+});
+let w=latest("weight")??245.6;
+$("homeWeight").textContent=w.toFixed(1)+" lbs";
+$("weightBar").style.width=clamp((245.6-w)/45.6*100)+"%";
+$("homeDebt").textContent="$"+Number(data.debt).toLocaleString();
+let r=latest("run");
+$("homeRun").textContent=r===null?"<2 min":r+" min";
 }
 
-function saveHabits() {
-  data.habits = Array.from(
-    document.querySelectorAll(".habit")
-  ).map(h => h.checked);
-
-  save();
-  alert("Habits saved!");
+function clamp(n){return Math.max(0,Math.min(100,n))}
+function latest(key){
+let list=data.fitness.filter(x=>x[key]!==null&&x[key]!==undefined);
+return list.length?list[list.length-1][key]:null;
 }
 
-function saveWeight() {
-  let w = Number(weight.value);
-
-  if (!w || w < 80 || w > 700) {
-    alert("Enter a valid weight.");
-    return;
-  }
-
-  data.weight = w;
-  save();
-  updateWeight();
+function savePriorities(){
+day().priorities=[$("p1").value,$("p2").value,$("p3").value];
+save();alert("Priorities saved.");
+}
+$("extended").onchange=e=>{
+day().extended=e.target.checked;
+save();renderMission();
+};
+function saveDaily(){
+day().win=$("dailyWin").value;
+day().next=$("dailyNext").value;
+save();alert("Daily review saved.");
 }
 
-function updateWeight() {
-  let w = data.weight || 245.6;
-
-  let progress = Math.max(
-    0,
-    Math.min(100, ((245.6 - w) / 45.6) * 100)
-  );
-
-  weightBar.style.width = progress + "%";
-
-  weightStatus.textContent =
-    w.toFixed(1) + " lbs | " +
-    progress.toFixed(1) + "% toward goal";
+function numberValue(id,min,max){
+let s=$(id).value.trim();
+if(!s)return null;
+let n=Number(s);
+if(!Number.isFinite(n)||n<min||n>max)throw Error("Invalid "+id);
+return n;
 }
 
-function saveNutrition() {
-  data.nutrition = {
-    calories: calories.value,
-    protein: protein.value,
-    carbs: carbs.value,
-    fats: fats.value
-  };
-
-  save();
-  alert("Nutrition saved!");
+function saveFitness(){
+try{
+let entry={
+date:today(),
+weight:numberValue("weight",80,700),
+run:numberValue("run",0,300),
+calories:numberValue("calories",0,10000),
+protein:numberValue("protein",0,1000),
+carbs:numberValue("carbs",0,1500),
+fat:numberValue("fat",0,500),
+workout:$("workout").value.trim()
+};
+if(Object.entries(entry).every(([k,v])=>k==="date"||v===null||v===""))
+return alert("Enter a fitness detail.");
+data.fitness=data.fitness.filter(x=>x.date!==today());
+data.fitness.push(entry);
+save();renderFitness();renderMission();
+alert("Fitness log saved.");
+}catch(e){alert(e.message)}
 }
 
-function saveRunning() {
-  let value = Number(running.value);
-
-  if (running.value === "" || value < 0) {
-    alert("Enter valid running minutes.");
-    return;
-  }
-
-  data.running = value;
-  save();
-  alert("Running progress saved!");
+function renderFitness(){
+$("fitnessHistory").innerHTML=data.fitness.slice().reverse().slice(0,15).map(x=>
+`<div class="item"><b>${escapeHTML(x.date)}</b><br>
+Weight: ${x.weight??"—"} lbs · Run: ${x.run??"—"} min<br>
+Calories: ${x.calories??"—"} · Protein: ${x.protein??"—"}g<br>
+Carbs: ${x.carbs??"—"}g · Fat: ${x.fat??"—"}g<br>
+${escapeHTML(x.workout)}</div>`
+).join("")||"<p>No logs yet.</p>";
 }
 
-function saveDebt() {
-  let value = Number(debt.value);
+$("goalArea").innerHTML=goals.map((g,i)=>
+`<option value="${i}">${g[0]}</option>`).join("");
 
-  if (debt.value === "" || value < 0) {
-    alert("Enter a valid debt balance.");
-    return;
-  }
-
-  data.debt = value;
-  save();
-
-  debtStatus.textContent =
-    "Current balance: $" + value.toLocaleString();
+function renderRoadmap(){
+let i=Number($("goalArea").value),g=goals[i];
+let r=data.roadmaps[i]||{};
+$("goalTitle").textContent=g[0];
+$("annualGoal").textContent=g[1];
+["q1","q2","q3","q4"].forEach((id,j)=>$(id).value=(r.quarters||[])[j]??g[2][j]);
+$("monthly").value=r.monthly??g[3];
+let key=today().slice(0,7)+"-"+Math.ceil(new Date().getDate()/7)+"-"+i;
+let tasks=data.tasks[key]||(data.tasks[key]=g[4].map(t=>({text:t,done:false})));
+$("taskList").innerHTML=tasks.map((t,j)=>
+`<label class="row"><input type="checkbox" id="task${j}" ${t.done?"checked":""}>${escapeHTML(t.text)}</label>`
+).join("");
+tasks.forEach((t,j)=>$("task"+j).onchange=e=>{
+t.done=e.target.checked;save();
+});
 }
 
-function saveJournal() {
-  let text = journalEntry.value.trim();
-
-  if (!text) {
-    alert("Write your reflection first.");
-    return;
-  }
-
-  if (!data.journal) {
-    data.journal = [];
-  }
-
-  data.journal.push({
-    date: new Date().toLocaleString(),
-    text: text
-  });
-
-  save();
-  journalEntry.value = "";
-  displayJournal();
+function saveRoadmap(){
+let i=Number($("goalArea").value);
+data.roadmaps[i]={
+quarters:["q1","q2","q3","q4"].map(id=>$(id).value),
+monthly:$("monthly").value
+};
+save();alert("Roadmap saved.");
 }
 
-function displayJournal() {
-  journalHistory.innerHTML = "";
-
-  (data.journal || []).slice().reverse().forEach(entry => {
-    let p = document.createElement("p");
-    p.textContent = entry.date + ": " + entry.text;
-    journalHistory.appendChild(p);
-  });
+function addTask(){
+let text=$("newTask").value.trim();
+if(!text)return;
+let i=Number($("goalArea").value);
+let key=today().slice(0,7)+"-"+Math.ceil(new Date().getDate()/7)+"-"+i;
+(data.tasks[key]||(data.tasks[key]=[])).push({text:text.slice(0,150),done:false});
+$("newTask").value="";
+save();renderRoadmap();
 }
 
-if (data.priorities) {
-  priority1.value = data.priorities[0] || "";
-  priority2.value = data.priorities[1] || "";
-  priority3.value = data.priorities[2] || "";
+function saveDebt(){
+try{
+let n=numberValue("debtInput",0,1000000);
+if(n===null)return alert("Enter a balance.");
+data.debt=n;save();renderFinance();renderMission();
+alert("Balance updated.");
+}catch(e){alert(e.message)}
+}
+function renderFinance(){
+$("debtInput").value=data.debt;
+let p=clamp((10000-data.debt)/5000*100);
+$("debtBar").style.width=p+"%";
+$("debtProgress").textContent=p.toFixed(1)+"% of your $5,000 reduction goal.";
 }
 
-if (data.habits) {
-  document.querySelectorAll(".habit").forEach((h,i) => {
-    h.checked = !!data.habits[i];
-  });
+function saveJournal(){
+let text=$("journalText").value.trim();
+if(!text)return alert("Write a reflection.");
+data.journal.push({
+date:new Date().toLocaleString(),
+category:$("journalCategory").value,text
+});
+save();$("journalText").value="";renderJournal();
+}
+function renderJournal(){
+$("journalHistory").innerHTML=data.journal.slice().reverse().slice(0,20).map(x=>
+`<div class="item"><b>${escapeHTML(x.date)} · ${escapeHTML(x.category)}</b><br>${escapeHTML(x.text)}</div>`
+).join("")||"<p>No entries yet.</p>";
 }
 
-if (data.weight) weight.value = data.weight;
-
-if (data.nutrition) {
-  calories.value = data.nutrition.calories || "";
-  protein.value = data.nutrition.protein || "";
-  carbs.value = data.nutrition.carbs || "";
-  fats.value = data.nutrition.fats || "";
+function saveReview(){
+let entry={
+date:today(),type:$("reviewType").value,
+wins:$("reviewWins").value,
+gaps:$("reviewGaps").value,
+next:$("reviewNext").value
+};
+if(!entry.wins&&!entry.gaps&&!entry.next)return alert("Write a review.");
+data.reviews.push(entry);save();
+["reviewWins","reviewGaps","reviewNext"].forEach(id=>$(id).value="");
+renderReviews();
+}
+function renderReviews(){
+$("reviewHistory").innerHTML=data.reviews.slice().reverse().slice(0,15).map(x=>
+`<div class="item"><b>${escapeHTML(x.date)} · ${escapeHTML(x.type)}</b><br>
+Wins: ${escapeHTML(x.wins)}<br>
+Gaps: ${escapeHTML(x.gaps)}<br>
+Next: ${escapeHTML(x.next)}</div>`
+).join("")||"<p>No reviews yet.</p>";
 }
 
-if (data.running !== undefined) {
-  running.value = data.running;
+function exportBackup(){
+let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+let url=URL.createObjectURL(blob);
+let a=document.createElement("a");
+a.href=url;a.download="COMMAND2027-backup.json";a.click();
+setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 
-if (data.debt !== undefined) {
-  debt.value = data.debt;
-  debtStatus.textContent =
-    "Current balance: $" + Number(data.debt).toLocaleString();
+async function importBackup(event){
+let file=event.target.files[0];
+if(!file)return;
+try{
+if(file.size>2000000)throw Error("Backup too large.");
+let imported=JSON.parse(await file.text());
+if(imported.version!==2||!Array.isArray(imported.fitness)||
+!Array.isArray(imported.journal)||!Array.isArray(imported.reviews)||
+!imported.days||!imported.tasks)throw Error("Incompatible backup.");
+if(!confirm("Replace current data with this backup?"))return;
+data={...defaults(),...imported};
+save();renderMission();renderFinance();
+alert("Backup imported.");
+}catch(e){alert(e.message)}
+event.target.value="";
 }
 
-updateWeight();
-displayJournal();
+renderMission();
+renderRoadmap();
+renderFinance();
 </script>
-
 </body>
 </html>
