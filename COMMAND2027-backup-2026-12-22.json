@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "days": {
+    "2026-12-22": {
+      "priorities": [
+        "",
+        "",
+        ""
+      ],
+      "habits": {
+        "Training or planned recovery": true,
+        "Intentional marriage connection": true
+      },
+      "extended": false,
+      "win": "I successfully hit the gym with a back / biceps workout with 30 mins of incline walking. I ate healthy and completed my first chiropractor appointment",
+      "avoid": "The next action is to plan for tomorrow where I have a lieutenants meeting and then a workout "
+    }
+  },
+  "fitness": [],
+  "journal": [],
+  "reviews": [],
+  "tasks": {},
+  "goals": {},
+  "debt": 10000
+}
