@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COMMAND 2027</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #0b1520;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #172a3b;
+  padding: 25px 18px;
+  text-align: center;
+  border-bottom: 3px solid #a4b88a;
+}
+
+h1 {
+  margin: 0;
+  font-size: 30px;
+  letter-spacing: 2px;
+}
+
+h2 {
+  color: #c4d4aa;
+}
+
+.subtitle {
+  color: #b8c7d1;
+  margin-top: 10px;
+}
+
+nav {
+  display: flex;
+  overflow-x: auto;
+  gap: 8px;
+  padding: 12px;
+  background: #101e2b;
+}
+
+button {
+  background: #a4b88a;
+  color: #102030;
+  border: none;
+  border-radius: 8px;
+  padding: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+nav button {
+  white-space: nowrap;
+}
+
+main {
+  padding: 15px;
+  max-width: 800px;
+  margin: auto;
+}
+
+.card {
+  background: #1b3042;
+  padding: 18px;
+  margin-bottom: 15px;
+  border-radius: 12px;
+  border: 1px solid #38536a;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 7px;
+  border: 1px solid #607587;
+  background: #0e1c29;
+  color: white;
+  font-size: 16px;
+}
+
+textarea {
+  min-height: 100px;
+}
+
+.progress {
+  background: #405060;
+  border-radius: 10px;
+  overflow: hidden;
+  height: 15px;
+  margin: 12px 0;
+}
+
+.bar {
+  height: 100%;
+  background: #a4b88a;
+  width: 0%;
+}
+
+section {
+  display: none;
+}
+
+section.active {
+  display: block;
+}
+
+label {
+  display: block;
+  margin: 12px 0;
+}
+
+input[type="checkbox"] {
+  width: auto;
+  margin-right: 10px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #a4b88a;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>COMMAND 2027</h1>
+  <div class="subtitle">
+    LEAD YOURSELF FIRST
+  </div>
+  <p>Raymond's Leadership Command Center</p>
+</header>
+
+<nav>
+  <button onclick="show('home')">Mission</button>
+  <button onclick="show('fitness')">Operation 200</button>
+  <button onclick="show('goals')">Goals</button>
+  <button onclick="show('journal')">Journal</button>
+</nav>
+
+<main>
+
+<section id="home" class="active">
+
+<h2>🎖️ Daily Mission Briefing</h2>
+
+<div class="card">
+  <h3>Today's Three Priorities</h3>
+
+  <input id="priority1" placeholder="Priority 1">
+  <input id="priority2" placeholder="Priority 2">
+  <input id="priority3" placeholder="Priority 3">
+
+  <button onclick="savePriorities()">
+    Save Priorities
+  </button>
+</div>
+
+<div class="card">
+  <h3>Daily Accountability</h3>
+
+  <label>
+    <input type="checkbox" class="habit">
+    Training or recovery
+  </label>
+
+  <label>
+    <input type="checkbox" class="habit">
+    Nutrition tracking
+  </label>
+
+  <label>
+    <input type="checkbox" class="habit">
+    Leadership development
+  </label>
+
+  <label>
+    <input type="checkbox" class="habit">
+    Marriage connection
+  </label>
+
+  <label>
+    <input type="checkbox" class="habit">
+    Financial discipline
+  </label>
+
+  <button onclick="saveHabits()">
+    Save Habits
+  </button>
+</div>
+
+<div class="card">
+  <h3>Leadership Challenge</h3>
+  <p>
+    What is one decision you've been avoiding?
+  </p>
+  <p>
+    Prepare. Decide. Execute.
+  </p>
+</div>
+
+</section>
+
+<section id="fitness">
+
+<h2>💪 OPERATION 200</h2>
+
+<div class="card">
+  <h3>Body Transformation</h3>
+
+  <p>Starting Weight: 245.6 lbs</p>
+  <p>Goal Weight: 200 lbs</p>
+
+  <label>Current Weight</label>
+  <input type="number" id="weight"
+    step="0.1" min="80" max="700">
+
+  <button onclick="saveWeight()">
+    Update Weight
+  </button>
+
+  <div class="progress">
+    <div class="bar" id="weightBar"></div>
+  </div>
+
+  <p id="weightStatus"></p>
+</div>
+
+<div class="card">
+  <h3>Nutrition Tracking</h3>
+
+  <input type="number" id="calories"
+    placeholder="Calories">
+
+  <input type="number" id="protein"
+    placeholder="Protein (grams)">
+
+  <input type="number" id="carbs"
+    placeholder="Carbs (grams)">
+
+  <input type="number" id="fats"
+    placeholder="Fats (grams)">
+
+  <button onclick="saveNutrition()">
+    Save Nutrition
+  </button>
+</div>
+
+<div class="card">
+  <h3>Running Endurance</h3>
+
+  <p>Starting Baseline: Under 2 minutes</p>
+  <p>Long-Term Goal: Run 3 miles continuously</p>
+
+  <input type="number" id="running"
+    placeholder="Continuous running minutes"
+    min="0" step="0.1">
+
+  <button onclick="saveRunning()">
+    Save Running Progress
+  </button>
+</div>
+
+</section>
+
+<section id="goals">
+
+<h2>🎯 2027 Leadership Goals</h2>
+
+<div class="card">
+  <h3>Physical Transformation</h3>
+  <p>Reach 200 lbs while preserving muscle.</p>
+</div>
+
+<div class="card">
+  <h3>Captain Readiness</h3>
+  <p>
+    Develop confidence, executive presence,
+    decision-making, and leadership knowledge.
+  </p>
+</div>
+
+<div class="card">
+  <h3>Financial Leadership</h3>
+
+  <p>Starting Debt: $10,000</p>
+  <p>Target Debt: $5,000 or less</p>
+
+  <input type="number" id="debt"
+    placeholder="Current credit card balance"
+    min="0">
+
+  <button onclick="saveDebt()">
+    Update Debt
+  </button>
+
+  <p id="debtStatus"></p>
+</div>
+
+<div class="card">
+  <h3>Marriage</h3>
+  <p>
+    Strengthen communication, romance,
+    and meaningful connection.
+  </p>
+</div>
+
+<div class="card">
+  <h3>Business</h3>
+  <p>
+    Explore concert booking and travel
+    business opportunities.
+  </p>
+</div>
+
+<div class="card">
+  <h3>Personal Growth</h3>
+  <p>
+    Build confidence through leadership
+    and financial education.
+  </p>
+</div>
+
+<div class="card">
+  <h3>International Travel</h3>
+  <p>
+    Germany, Italy, Switzerland,
+    Brazil, or Argentina.
+  </p>
+</div>
+
+</section>
+
+<section id="journal">
+
+<h2>📓 Leadership Journal</h2>
+
+<div class="card">
+  <h3>Evening After-Action Review</h3>
+
+  <textarea id="journalEntry"
+    placeholder="What did I accomplish? What did I learn? What will I improve?"></textarea>
+
+  <button onclick="saveJournal()">
+    Save Reflection
+  </button>
+</div>
+
+<div class="card">
+  <h3>Saved Reflections</h3>
+  <div id="journalHistory"></div>
+</div>
+
+</section>
+
+</main>
+
+<footer>
+  COMMAND 2027<br>
+  LEAD YOURSELF FIRST
+</footer>
+
+<script>
+const KEY = "command2027-simple-v1";
+
+let data = {};
+
+try {
+  data = JSON.parse(localStorage.getItem(KEY)) || {};
+} catch(e) {
+  data = {};
+}
+
+function save() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(data));
+  } catch(e) {
+    alert("Storage unavailable. Your changes may not persist.");
+  }
+}
+
+function show(id) {
+  document.querySelectorAll("section").forEach(s => {
+    s.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+}
+
+function savePriorities() {
+  data.priorities = [
+    priority1.value,
+    priority2.value,
+    priority3.value
+  ];
+  save();
+  alert("Priorities saved!");
+}
+
+function saveHabits() {
+  data.habits = Array.from(
+    document.querySelectorAll(".habit")
+  ).map(h => h.checked);
+
+  save();
+  alert("Habits saved!");
+}
+
+function saveWeight() {
+  let w = Number(weight.value);
+
+  if (!w || w < 80 || w > 700) {
+    alert("Enter a valid weight.");
+    return;
+  }
+
+  data.weight = w;
+  save();
+  updateWeight();
+}
+
+function updateWeight() {
+  let w = data.weight || 245.6;
+
+  let progress = Math.max(
+    0,
+    Math.min(100, ((245.6 - w) / 45.6) * 100)
+  );
+
+  weightBar.style.width = progress + "%";
+
+  weightStatus.textContent =
+    w.toFixed(1) + " lbs | " +
+    progress.toFixed(1) + "% toward goal";
+}
+
+function saveNutrition() {
+  data.nutrition = {
+    calories: calories.value,
+    protein: protein.value,
+    carbs: carbs.value,
+    fats: fats.value
+  };
+
+  save();
+  alert("Nutrition saved!");
+}
+
+function saveRunning() {
+  let value = Number(running.value);
+
+  if (running.value === "" || value < 0) {
+    alert("Enter valid running minutes.");
+    return;
+  }
+
+  data.running = value;
+  save();
+  alert("Running progress saved!");
+}
+
+function saveDebt() {
+  let value = Number(debt.value);
+
+  if (debt.value === "" || value < 0) {
+    alert("Enter a valid debt balance.");
+    return;
+  }
+
+  data.debt = value;
+  save();
+
+  debtStatus.textContent =
+    "Current balance: $" + value.toLocaleString();
+}
+
+function saveJournal() {
+  let text = journalEntry.value.trim();
+
+  if (!text) {
+    alert("Write your reflection first.");
+    return;
+  }
+
+  if (!data.journal) {
+    data.journal = [];
+  }
+
+  data.journal.push({
+    date: new Date().toLocaleString(),
+    text: text
+  });
+
+  save();
+  journalEntry.value = "";
+  displayJournal();
+}
+
+function displayJournal() {
+  journalHistory.innerHTML = "";
+
+  (data.journal || []).slice().reverse().forEach(entry => {
+    let p = document.createElement("p");
+    p.textContent = entry.date + ": " + entry.text;
+    journalHistory.appendChild(p);
+  });
+}
+
+if (data.priorities) {
+  priority1.value = data.priorities[0] || "";
+  priority2.value = data.priorities[1] || "";
+  priority3.value = data.priorities[2] || "";
+}
+
+if (data.habits) {
+  document.querySelectorAll(".habit").forEach((h,i) => {
+    h.checked = !!data.habits[i];
+  });
+}
+
+if (data.weight) weight.value = data.weight;
+
+if (data.nutrition) {
+  calories.value = data.nutrition.calories || "";
+  protein.value = data.nutrition.protein || "";
+  carbs.value = data.nutrition.carbs || "";
+  fats.value = data.nutrition.fats || "";
+}
+
+if (data.running !== undefined) {
+  running.value = data.running;
+}
+
+if (data.debt !== undefined) {
+  debt.value = data.debt;
+  debtStatus.textContent =
+    "Current balance: $" + Number(data.debt).toLocaleString();
+}
+
+updateWeight();
+displayJournal();
+</script>
+
+</body>
+</html>
